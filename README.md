@@ -1,6 +1,6 @@
 # k-graph-color
 
-K0775 · 图着色 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0775 · 图着色 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 无向图 k-着色引擎，拒绝含自环图并在颜色数 k 上限内贪心分配相邻无冲突颜色，无法着色返回诊断。
 
@@ -11,7 +11,7 @@ K0775 · 图着色 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import graph_color;`：
 
 ```sh
-k add kense-labs/k-graph-color --version "^0.1.0"
+k add kense-labs/k-graph-color --version "^0.1.1"
 k lock
 k audit
 ```
