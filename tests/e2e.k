@@ -12,5 +12,8 @@ fn main() {
     let bad = graph_color::color_graph(k3[..], 3, 2, cs[..]);
     assert(!bad.ok && bad.rc == 2);
     assert(graph_color::color_diagnostic(bad.rc) == "graph requires more colors than max_colors");
+    // edge coverage
+    let inv = graph_color::color_graph(k3[..], 0, 3, cs[..]);
+    assert(!inv.ok && inv.rc == 1 && graph_color::color_diagnostic(inv.rc) == "invalid palette size or self-loop graph");
     print("E2E OK");
 }
