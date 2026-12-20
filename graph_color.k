@@ -1,7 +1,7 @@
 namespace graph_color;
 
 import std;
-import .internal.core;
+import .internal.graph_color_core;
 
 struct ColorResult {
     ok:          bool = false,
@@ -16,7 +16,7 @@ fn color_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn color_graph(adj: const bool[:], n: i64, max_colors: i64, colors: i64[:]) -> ColorResult {
-    if n <= 0 || n > 8 || max_colors <= 0 || max_colors > 8 || adj.len < 64 || colors.len < n || core::has_self_loop(adj, n) {
+    if n <= 0 || n > 8 || max_colors <= 0 || max_colors > 8 || adj.len < 64 || colors.len < n || graph_color_core::has_self_loop(adj, n) {
         return ColorResult { ok: false, rc: 1, colors_used: 0 };
     }
     for i in 0..n { colors[i] = -1; }
