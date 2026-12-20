@@ -1,0 +1,8 @@
+{
+  "scope": "无向图 k-着色引擎，拒绝含自环图并在颜色数 k 上限内贪心分配相邻无冲突颜色，无法着色返回诊断。",
+  "domain": "颜色上限 k 0..3 与 3 节点无向边(空图/链/三角形/自环)共 32 组着色验证。",
+  "mutant": [
+    "        if chosen < 0 { return ColorResult { ok: false, rc: 2, colors_used: 0 }; }",
+    "        if chosen < 0 { colors[u] = 0; }"
+  ]
+}
