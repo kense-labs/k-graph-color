@@ -9,13 +9,13 @@ struct ColorResult {
     colors_used: i64  = 0,
 }
 
-fn color_diagnostic(rc: i64) -> const u8[:] {
+inline fn color_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid palette size or self-loop graph"; }
     return "graph requires more colors than max_colors";
 }
 
-fn color_graph(adj: const bool[:], n: i64, max_colors: i64, colors: i64[:]) -> ColorResult {
+inline fn color_graph(adj: const bool[:], n: i64, max_colors: i64, colors: i64[:]) -> ColorResult {
     if n <= 0 || n > 8 || max_colors <= 0 || max_colors > 8 || adj.len < 64 || colors.len < n || graph_color_core::has_self_loop(adj, n) {
         return ColorResult { ok: false, rc: 1, colors_used: 0 };
     }
@@ -25,7 +25,7 @@ fn color_graph(adj: const bool[:], n: i64, max_colors: i64, colors: i64[:]) -> C
         var used: bool[8] = [false; 8];
         for v in 0..n {
             if (adj[u * 8 + v] || adj[v * 8 + u]) && colors[v] >= 0 {
-                used[colors[v]] = true;
+                used[(colors[v]) & 7] = true;
             }
         }
         var chosen: i64 = -1;
